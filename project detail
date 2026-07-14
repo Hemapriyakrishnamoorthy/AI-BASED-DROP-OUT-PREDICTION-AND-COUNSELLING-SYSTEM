@@ -1,0 +1,234 @@
+# AI Based Dropout Prediction and Counselling System
+
+An AI/ML powered system that predicts students who are at risk of dropping out of an institution based on academic, attendance, and behavioral data, and connects them with counsellors for timely intervention and support.
+
+---
+
+## 📅 Day-Wise Project Schedule
+
+---
+
+## Day 1 – Approved Project Title
+
+**Project Title:** AI Based Dropout Prediction and Counselling System
+
+**Status:** Approved
+
+**Domain:** Artificial Intelligence / Machine Learning, Education Technology (EdTech)
+
+**Description:**
+This project aims to build an intelligent system that uses machine learning algorithms to identify students who are likely to drop out of their course/institution. The system analyzes academic performance, attendance patterns, fee payment history, and other behavioral indicators to generate a "risk score" for each student. Based on this score, students are automatically flagged for counselling, and counsellors are notified to provide timely guidance and support — helping reduce overall dropout rates.
+
+---
+
+## Day 2 – Problem Statement
+
+Educational institutions face a significant challenge in identifying students who are at risk of discontinuing their studies before it is too late to intervene. Traditionally, dropout identification is done manually by faculty/mentors through periodic reviews, which is time-consuming, inconsistent, and often reactive rather than proactive.
+
+Key issues:
+- Lack of a centralized system to track academic, attendance, and behavioral data of students.
+- No early-warning mechanism to flag at-risk students before dropout occurs.
+- Counselling is often provided too late, after a student has already decided to discontinue.
+- Absence of data-driven decision-making in student retention strategies.
+
+**Problem Statement:**
+"There is a need for an AI-based system that can analyze student data (academic, attendance, financial, behavioral) to accurately predict the likelihood of dropout at an early stage, and automatically facilitate counselling sessions to support and retain at-risk students."
+
+---
+
+## Day 3 – Project Objectives
+
+1. To collect and preprocess student data (academic marks, attendance, fee status, family background, etc.) for analysis.
+2. To design and train a Machine Learning model that predicts the probability of a student dropping out.
+3. To build a risk classification system (Low / Medium / High risk) for early identification of vulnerable students.
+4. To develop a counselling module that automatically assigns flagged students to counsellors.
+5. To provide a dashboard for faculty/admin to monitor dropout risk trends across departments/batches.
+6. To maintain a feedback and follow-up mechanism to track improvement after counselling.
+7. To improve overall student retention rate through timely, data-driven intervention.
+
+---
+
+## Day 4 – Module List
+
+| No. | Module Name | Description |
+|-----|--------------|--------------|
+| 1 | User Authentication Module | Login/registration for Admin, Faculty, Counsellor, and Student roles |
+| 2 | Student Data Management Module | Add/update/view student academic, attendance, and personal data |
+| 3 | Data Preprocessing Module | Cleans and prepares raw data for the ML model |
+| 4 | Dropout Prediction Module (AI/ML Core) | Predicts dropout probability using a trained ML model |
+| 5 | Risk Classification Module | Categorizes students into Low/Medium/High risk levels |
+| 6 | Counselling Management Module | Assigns counsellors to at-risk students, schedules sessions |
+| 7 | Notification & Alert Module | Sends automated alerts to faculty/counsellors/parents |
+| 8 | Admin Dashboard Module | Visual analytics of dropout trends, reports, and statistics |
+| 9 | Feedback & Follow-up Module | Records counselling outcomes and tracks student progress |
+| 10 | Report Generation Module | Generates downloadable reports (PDF/Excel) for institutional use |
+
+---
+
+## Day 5 – Use Case Diagram Submission
+
+**Actors:** Admin, Faculty, Counsellor, Student
+
+```mermaid
+graph TD
+    Admin((Admin))
+    Faculty((Faculty))
+    Counsellor((Counsellor))
+    Student((Student))
+
+    Admin --> UC1[Manage Users]
+    Admin --> UC2[View Dashboard & Reports]
+    Admin --> UC3[Manage System Settings]
+
+    Faculty --> UC4[Upload Academic & Attendance Data]
+    Faculty --> UC5[View Predicted Risk Students]
+    Faculty --> UC6[Refer Student for Counselling]
+
+    UC7[Run Dropout Prediction Model] --- Admin
+    UC7 --- Faculty
+
+    Counsellor --> UC8[View Assigned At-Risk Students]
+    Counsellor --> UC9[Schedule Counselling Session]
+    Counsellor --> UC10[Update Counselling Feedback]
+
+    Student --> UC11[View Own Risk Status]
+    Student --> UC12[Attend Counselling Session]
+    Student --> UC13[Submit Feedback]
+```
+
+*(This diagram is rendered automatically by GitHub using Mermaid. You may also attach a hand-drawn/UML tool exported image as `usecase_diagram.png` in the `/diagrams` folder.)*
+
+---
+
+## Day 6 – Table List
+
+| No. | Table Name | Description |
+|-----|-------------|--------------|
+| 1 | `users` | Stores login credentials & roles (Admin, Faculty, Counsellor, Student) |
+| 2 | `students` | Stores student personal & demographic details |
+| 3 | `academic_records` | Stores subject-wise marks, CGPA, backlogs |
+| 4 | `attendance` | Stores daily/monthly attendance percentage |
+| 5 | `fee_details` | Stores fee payment status and dues |
+| 6 | `dropout_predictions` | Stores ML model output — risk score & risk category per student |
+| 7 | `counsellors` | Stores counsellor details and specialization |
+| 8 | `counselling_sessions` | Stores session date, assigned counsellor, student, status |
+| 9 | `feedback` | Stores post-counselling feedback and outcome notes |
+| 10 | `notifications` | Stores alert logs sent to faculty/counsellor/parents |
+| 11 | `reports` | Stores generated report metadata |
+
+---
+
+## Day 7 – ER Diagram
+
+```mermaid
+erDiagram
+    USERS ||--o{ STUDENTS : manages
+    STUDENTS ||--o{ ACADEMIC_RECORDS : has
+    STUDENTS ||--o{ ATTENDANCE : has
+    STUDENTS ||--o{ FEE_DETAILS : has
+    STUDENTS ||--o{ DROPOUT_PREDICTIONS : generates
+    DROPOUT_PREDICTIONS ||--o{ COUNSELLING_SESSIONS : triggers
+    COUNSELLORS ||--o{ COUNSELLING_SESSIONS : conducts
+    COUNSELLING_SESSIONS ||--o{ FEEDBACK : produces
+    STUDENTS ||--o{ NOTIFICATIONS : receives
+
+    USERS {
+        int user_id PK
+        string name
+        string email
+        string password
+        string role
+    }
+    STUDENTS {
+        int student_id PK
+        string name
+        string department
+        string year
+        string contact_info
+    }
+    ACADEMIC_RECORDS {
+        int record_id PK
+        int student_id FK
+        float cgpa
+        int backlogs
+        string semester
+    }
+    ATTENDANCE {
+        int attendance_id PK
+        int student_id FK
+        float attendance_percent
+        string month
+    }
+    FEE_DETAILS {
+        int fee_id PK
+        int student_id FK
+        string status
+        date due_date
+    }
+    DROPOUT_PREDICTIONS {
+        int prediction_id PK
+        int student_id FK
+        float risk_score
+        string risk_level
+        date predicted_on
+    }
+    COUNSELLORS {
+        int counsellor_id PK
+        string name
+        string specialization
+    }
+    COUNSELLING_SESSIONS {
+        int session_id PK
+        int student_id FK
+        int counsellor_id FK
+        date session_date
+        string status
+    }
+    FEEDBACK {
+        int feedback_id PK
+        int session_id FK
+        string notes
+        string outcome
+    }
+    NOTIFICATIONS {
+        int notification_id PK
+        int student_id FK
+        string message
+        date sent_on
+    }
+```
+
+*(This diagram is rendered automatically by GitHub using Mermaid. You may also attach a tool-exported image as `er_diagram.png` in the `/diagrams` folder.)*
+
+---
+
+## 🛠️ Tech Stack (Suggested)
+
+- **Frontend:** HTML, CSS, JavaScript / React
+- **Backend:** Python (Flask/Django) or Node.js
+- **Machine Learning:** Python, Scikit-learn, Pandas, NumPy
+- **Database:** MySQL / PostgreSQL
+- **Visualization:** Matplotlib / Power BI / Chart.js
+
+---
+
+## 📁 Repository Structure (Suggested)
+
+```
+AI-Dropout-Prediction-Counselling-System/
+├── README.md
+├── diagrams/
+│   ├── usecase_diagram.png
+│   └── er_diagram.png
+├── dataset/
+├── model/
+├── backend/
+├── frontend/
+└── docs/
+```
+
+---
+
+## 👤 Author
+
+Add your name, register number, and college details here.
